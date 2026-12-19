@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belediye Asistanı – Ürün Sunumu</title>
+<meta name="description" content="Vatandaşın sorununu yazdığı anda doğru birime yönlendiren, deprem modlu belediye asistanı.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .hero { background: linear-gradient(135deg, #0b5a54, #0f766e 60%, #14b8a6); color: #fff; padding: 64px 0 56px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 12px; line-height: 1.15; }
+  .hero p { font-size: 1.15rem; max-width: 640px; color: #d5f0ec; margin: 0 0 24px; }
+  .hero .btn { background: #fff; color: var(--brand-dark); margin-right: 8px; }
+  .hero .btn.alt { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+  section.s { padding: 44px 0 8px; }
+  section.s h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  @media (max-width: 800px) { .cards3 { grid-template-columns: 1fr; } }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 8px; }
+  table.cmp { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  table.cmp th, table.cmp td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .93rem; }
+  table.cmp th { background: #eaf4f2; }
+  .mock { max-width: 560px; margin: 16px auto 0; }
+  .quote { border-left: 5px solid var(--accent); padding-left: 14px; color: var(--muted); }
+  .src li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">YC RFS · AI for City Hall · Türkiye uyarlaması</span>
+    <h1>Vatandaş sorunu yazar.<br>Belediye doğru ekibi saniyeler içinde bilir.</h1>
+    <p>Belediye Asistanı; şikâyetleri doğru birime yönlendirir, dilekçeyi hazırlar, benzer bildirimleri birleştirir ve deprem sonrası hasar bildirimlerini öncelik rengine göre sıralar.</p>
+    <a class="btn" href="app.html">Canlı demoyu dene</a>
+    <a class="btn alt" href="app.html#deprem">Deprem modunu gör</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="s">
+    <h2>Problem</h2>
+    <p class="lead">Şikâyet kanalları çok, ama bilgi dağınık.</p>
+    <div class="cards3">
+      <div class="card"><b>Vatandaş</b><p>Hangi birime gideceğini bilmez. Dilekçe yazmak zorundadır. Bildirimi ne olduğunu göremez.</p></div>
+      <div class="card"><b>Personel</b><p>Aynı çukur için beş kişi yazar, beş ayrı kayıt açılır. Acil bildirim sıradaki yüzlerce kaydın arasında kaybolur.</p></div>
+      <div class="card"><b>Afet anı</b><p>Hasar bildirimleri kağıt, telefon ve mesajlarla gelir. Hangi binaya önce gidileceği elle belirlenir.</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Çözüm: 3 adımda</h2>
+    <div class="cards3">
+      <div class="card"><div class="num">1</div><b>Yaz</b><p>Vatandaş sorunu kendi cümleleriyle anlatır. Form doldurmaz, birim seçmez.</p></div>
+      <div class="card"><div class="num">2</div><b>Sınıflandır</b><p>Sistem kategoriyi, birimi, aciliyeti ve tahmini süreyi bulur. Türkçe karakter ve ek farklarına toleranslıdır.</p></div>
+      <div class="card"><div class="num">3</div><b>Yönlendir ve takip et</b><p>Dilekçe hazır olur, takip numarası verilir. Personel panoda önceliğe göre sıralı görür.</p></div>
+    </div>
+    <div class="card result mock">
+      <b>Örnek çıktı</b>
+      <dl><dt>Girdi</dt><dd style="font-weight:400">"Fatih'te okul önünde derin çukur var, çocuklar için tehlikeli."</dd>
+        <dt>Kategori</dt><dd>Yol / kaldırım hasarı</dd><dt>Birim</dt><dd>Fen İşleri</dd>
+        <dt>Aciliyet</dt><dd><span class="pill Yüksek">Yüksek</span></dd><dt>Süre</dt><dd>5 iş günü</dd></dl>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Neden şimdi? (araştırma)</h2>
+    <p>Fikir iki kaynağın kesiştiği yerden çıktı:</p>
+    <ul class="src">
+      <li><b>Y Combinator RFS (Winter 2027):</b> "AI for City Hall" – ruhsat, denetim, 311 ve kayıt işlerini yapay zekâyla yürüten şehir yazılımı. <a href="https://ycombinator.com/rfs">ycombinator.com/rfs</a></li>
+      <li><b>Hacker News 2026:</b> Yılın teması "agent"lar ve pahalı, kapalı sistemi ucuz yazılımla değiştirmek (ör. 120 bin dolarlık sistemi 1.600 dolarlık ESP32'lerle değiştiren Show HN, ~2.900 puan). Kaynak özetleri: <a href="https://joaotome.com/data-stories/hacker-news-2026/">João Tomé</a>, <a href="https://chart.ly/hacker-news">chart.ly</a></li>
+    </ul>
+    <p class="quote">Kamu hizmetlerinde yazılım pahalı ve ağır. Hafif, hızlı kurulan, mevzuata uyarlanabilir bir asistan boşluğu dolduruyor.</p>
+  </section>
+
+  <section class="s">
+    <h2>Klon mu, yerel ürün mü?</h2>
+    <table class="cmp">
+      <tr><th>Özellik</th><th>Klon (temel)</th><th>Belediye Asistanı (yerel + yenilik)</th></tr>
+      <tr><td>Dil</td><td>İngilizce 311 mantığı</td><td>Türkçe; Türkçe karakter ve ek toleransı</td></tr>
+      <tr><td>Kanal</td><td>311 çağrı / web formu</td><td>CİMER ve ALO 153 alışkanlığına uygun serbest metin</td></tr>
+      <tr><td>Afet</td><td>Yok</td><td><b>Deprem modu:</b> hasar bildirimi, kırmızı/turuncu/sarı/yeşil öncelik, AKOM yönlendirmesi</td></tr>
+      <tr><td>Tekrar kayıtlar</td><td>Elle birleştirme</td><td>Aynı mahalle + kategori otomatik gruplanır, ekip tek sefer gider</td></tr>
+      <tr><td>Dilekçe</td><td>Yok</td><td>Resmî dilekçe taslağı otomatik hazırlanır</td></tr>
+      <tr><td>Kurulum</td><td>Sunucu, hesap, lisans</td><td>Tek sayfa, hesap ve sunucu gerektirmez</td></tr>
+    </table>
+  </section>
+
+  <section class="s">
+    <h2>İş modeli</h2>
+    <div class="cards3">
+      <div class="card"><b>Müşteri</b><p>Küçük ve orta ölçekli belediyeler. Büyük çözümlere bütçesi yetmeyenler.</p></div>
+      <div class="card"><b>Gelir</b><p>Belediye başına aylık abonelik. Afet modülü ayrı paket.</p></div>
+      <div class="card"><b>Değer</b><p>Daha az tekrar kayıt, hızlı yönlendirme, afette doğru sıralama.</p></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Yol haritası</h2>
+    <div class="cards3">
+      <div class="card"><b>Şimdi (bu demo)</b><ul><li>Kural tabanlı sınıflandırma</li><li>Panolar, deprem modu</li><li>Tarayıcıda çalışır</li></ul></div>
+      <div class="card"><b>Sonraki</b><ul><li>Dil modeliyle sınıflandırma ve özet</li><li>Fotoğraf ve konum ekleme</li><li>Gerçek veritabanı, personel girişi</li></ul></div>
+      <div class="card"><b>Sonra</b><ul><li>e-Devlet ve belediye sistemi entegrasyonları</li><li>Afet ekibi için harita ve rota</li><li>Çok dilli destek</li></ul></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Dürüstlük notu</h2>
+    <div class="card">
+      <ul>
+        <li>Bu bir <b>öğrenci projesi demosudur</b>; hiçbir resmî kuruma bağlı değildir ve gerçek vatandaş verisi içermez.</li>
+        <li>Sınıflandırma anahtar kelime kurallarına dayanır. Üretimde dil modeli ve insan onayı gerekir.</li>
+        <li>Başvuru rehberi örnek içeriktir, hukuki tavsiye değildir.</li>
+        <li>Can güvenliği durumlarında <b>112</b> aranmalıdır; deprem modu bunun yerine geçmez.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s" style="text-align:center;padding-bottom:40px">
+    <h2>Denemeye hazır mısın?</h2>
+    <p><a class="btn" href="app.html">Uygulamayı aç</a></p>
+  </section>
+</main>
+<footer class="foot">Belediye Asistanı · Hackathon / ödev projesi · Claude ile geliştirildi</footer>
+</body>
+</html>
